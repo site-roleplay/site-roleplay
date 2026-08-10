@@ -33,7 +33,6 @@
             transition: all 0.3s ease;
         }
 
-        /* Navigasyon Barı */
         header {
             background-color: #0d0d0d;
             border-bottom: 2px solid var(--border-color);
@@ -91,7 +90,6 @@
             background: #d32f2f !important;
         }
 
-        /* Yan Ayar Menüsü (Drawer) */
         .drawer {
             position: fixed;
             top: 0;
@@ -145,7 +143,6 @@
             border-radius: 4px;
         }
 
-        /* İçerik Konteynırı */
         .container {
             max-width: 1000px;
             margin: 20px auto;
@@ -163,7 +160,6 @@
             box-shadow: 0 4px 12px rgba(0,0,0,0.3);
         }
 
-        /* Roblox Doğrulama Ekranı */
         .roblox-box {
             text-align: center;
             max-width: 450px;
@@ -205,7 +201,6 @@
             background: var(--accent-hover);
         }
 
-        /* Departman Listesi Grid */
         .dept-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -229,7 +224,6 @@
             background: #2e3b2e;
         }
 
-        /* Modal / Pencere Yapısı */
         .modal {
             display: none;
             position: fixed;
@@ -267,7 +261,6 @@
             margin-bottom: 10px;
         }
 
-        /* Admin Paneli Tablo */
         .admin-table {
             width: 100%;
             border-collapse: collapse;
@@ -307,7 +300,6 @@
 </head>
 <body>
 
-    <!-- Navigasyon Barı -->
     <header>
         <div class="nav-left">
             <button class="menu-btn" onclick="toggleDrawer()"><i class="fas fa-bars"></i></button>
@@ -322,7 +314,6 @@
         </div>
     </header>
 
-    <!-- Yan Ayarlar Menüsü -->
     <div class="drawer" id="drawer">
         <div class="drawer-header">
             <h3><i class="fas fa-cog"></i> Ayarlar</h3>
@@ -349,10 +340,8 @@
         </div>
     </div>
 
-    <!-- Ana İçerik Konteynırı -->
     <div class="container">
 
-        <!-- ROBLOX HESAP DOĞRULAMA (EĞER GİRİŞ YAPILMADIYSA) -->
         <div id="verifyPage" class="card roblox-box">
             <h2>Roblox Hesabınızı Bağlayın</h2>
             <p style="color:#aaa; font-size:0.9rem; margin-top:5px;">Aşağıya Roblox kullanıcı adınızı girin.</p>
@@ -373,7 +362,6 @@
             </div>
         </div>
 
-        <!-- ANA SAYFA -->
         <div id="homePage" style="display:none;">
             <div class="card">
                 <h1>Site Roleplay - Hoş Geldiniz</h1>
@@ -390,7 +378,6 @@
             </div>
         </div>
 
-        <!-- ALIM FORMLARI SAYFASI -->
         <div id="formsPage" style="display:none;">
             <div class="card">
                 <h2>Departman Başvuru Formları</h2>
@@ -418,14 +405,12 @@
 
     </div>
 
-    <!-- BAŞVURU FORMU MODALI -->
     <div class="modal" id="appModal">
         <div class="modal-content">
             <h2 id="modalDeptTitle">Başvuru Formu</h2>
             <hr style="border-color:var(--border-color); margin:15px 0;">
 
             <form id="applicationForm" onsubmit="submitForm(event)">
-                <!-- 1. Bölüm: Kişisel Bilgiler -->
                 <div class="form-section">
                     <h3>1. Kişisel Bilgiler</h3>
                     <label>Gerçek Adınız ve Soyadınız:</label>
@@ -447,7 +432,6 @@
                     <textarea id="p_exp" rows="2" required></textarea>
                 </div>
 
-                <!-- 2. Bölüm: Genel RP Soruları -->
                 <div class="form-section">
                     <h3>2. Genel Roleplay Kuralları</h3>
                     <label>FailRP nedir?</label>
@@ -466,7 +450,6 @@
                     <input type="text" required id="rp_q5">
                 </div>
 
-                <!-- 3. Bölüm: Birime Özel Sorular -->
                 <div class="form-section">
                     <h3>3. Birime Özel Durum Soruları</h3>
                     <label>Şüpheli bir kişi izinsiz kelepçe açarsa ne yaparsınız?</label>
@@ -491,7 +474,6 @@
         </div>
     </div>
 
-    <!-- ADMIN GİRİŞ MODALI -->
     <div class="modal" id="adminLoginModal">
         <div class="modal-content" style="max-width:400px;">
             <h2>Admin Girişi</h2>
@@ -505,7 +487,6 @@
         </div>
     </div>
 
-    <!-- ADMIN PANELİ MODALI -->
     <div class="modal" id="adminPanelModal">
         <div class="modal-content" style="max-width:850px;">
             <h2>Admin Yönetim Paneli</h2>
@@ -524,7 +505,6 @@
                         </tr>
                     </thead>
                     <tbody id="adminAppsList">
-                        <!-- Javascript ile dolacak -->
                     </tbody>
                 </table>
             </div>
@@ -537,7 +517,6 @@
         let currentRobloxUser = null;
         let selectedDept = "";
 
-        // Sayfa Yüklendiğinde Oturum Kontrolü
         window.onload = function() {
             const savedUser = localStorage.getItem("linkedRobloxUser");
             if (savedUser) {
@@ -548,13 +527,11 @@
             }
         };
 
-        // Roblox API'den Kullanıcı Arama
         async function fetchRobloxUser() {
             const username = document.getElementById('robloxUsername').value.trim();
             if (!username) return alert("Lütfen bir kullanıcı adı girin!");
 
             try {
-                // Public API Proxy üzerinden kullanıcı bilgisi
                 const res = await fetch(`https://corsproxy.io/?https://users.roblox.com/v1/usernames/users`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -578,7 +555,6 @@
                     alert("Roblox kullanıcısı bulunamadı!");
                 }
             } catch (err) {
-                // API Kısıtlaması Durumunda Fallback / Test Modu
                 currentRobloxUser = { id: 12345678, name: username, displayName: username };
                 document.getElementById('userDisplayName').innerText = `${username} (Test Modu)`;
                 document.getElementById('userIdText').innerText = `ID: 12345678`;
@@ -586,10 +562,8 @@
             }
         }
 
-        // Roblox Doğrulama Adımı
         function verifyRobloxAccount() {
             if (!currentRobloxUser) return;
-            // Başarılı giriş verisini kaydet
             localStorage.setItem("linkedRobloxUser", JSON.stringify(currentRobloxUser));
             alert("Hesabınız başarıyla doğrulandı ve bağlandı!");
             showMainApp();
@@ -606,7 +580,6 @@
             location.reload();
         }
 
-        // Sayfa Değiştirme
         function showPage(pageName) {
             if (!localStorage.getItem("linkedRobloxUser")) {
                 alert("Önce Roblox hesabınızı bağlamalısınız!");
@@ -616,7 +589,6 @@
             document.getElementById('formsPage').style.display = (pageName === 'forms') ? 'block' : 'none';
         }
 
-        // Yan Ayarlar Menüsü
         function toggleDrawer() {
             document.getElementById('drawer').classList.toggle('active');
         }
@@ -642,7 +614,6 @@
             document.documentElement.style.setProperty('--font-size', size);
         }
 
-        // Başvuru Modalı
         function openApplicationModal(deptName) {
             selectedDept = deptName;
             document.getElementById('modalDeptTitle').innerText = `${deptName} - Başvuru Formu`;
@@ -653,7 +624,6 @@
             document.getElementById(modalId).style.display = 'none';
         }
 
-        // Form Gönderme
         function submitForm(e) {
             e.preventDefault();
             const appData = {
@@ -674,7 +644,6 @@
             document.getElementById('applicationForm').reset();
         }
 
-        // Admin İşlemleri
         function openAdminLogin() {
             document.getElementById('adminLoginModal').style.display = 'flex';
         }
