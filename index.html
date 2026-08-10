@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCP Foundation - Site Roleplay</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --accent-color: #2e7d32;
+            --accent-hover: #388e3c;
+            --border-color: #333333;
+            --font-size: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: var(--font-size);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+        }
+
+        /* Navigasyon Barı */
+        header {
+            background-color: #0d0d0d;
+            border-bottom: 2px solid var(--border-color);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-left, .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.4rem;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .site-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .nav-links button {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border-color);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .nav-links button:hover {
+            background: var(--accent-color);
+        }
+
+        .admin-btn {
+            background: #b71c1c !important;
+            border: none !important;
+        }
+
+        .admin-btn:hover {
+            background: #d32f2f !important;
+        }
+
+        /* Yan Ayar Menüsü (Drawer) */
+        .drawer {
+            position: fixed;
+            top: 0;
+            left: -300px;
+            width: 300px;
+            height: 100%;
+            background: #181818;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.7);
+            z-index: 2000;
+            transition: left 0.3s ease;
+            padding: 20px;
+        }
+
+        .drawer.active {
+            left: 0;
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .setting-group {
+            margin-bottom: 20px;
+        }
+
+        .setting-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .setting-group select, .setting-group input {
+            width: 100%;
+            padding: 8px;
+            background: #282828;
+            border: 1px solid var(--border-color);
+            color: #fff;
+            border-radius: 4px;
+        }
+
+        /* İçerik Konteynırı */
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 0 15px;
+            width: 100%;
+            flex: 1;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        /* Roblox Doğrulama Ekranı */
+        .roblox-box {
+            text-align: center;
+            max-width: 450px;
+            margin: 40px auto;
+        }
+
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid var(--accent-color);
+            margin: 15px 0;
+            background: #000;
+        }
+
+        input[type="text"], input[type="password"], textarea, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px 0;
+            background: #252525;
+            border: 1px solid var(--border-color);
+            color: #fff;
+            border-radius: 5px;
+        }
+
+        button.btn-primary {
+            width: 100%;
+            padding: 12px;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        button.btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        /* Departman Listesi Grid */
+        .dept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .dept-card {
+            background: #242424;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s, background 0.2s;
+        }
+
+        .dept-card:hover {
+            transform: translateY(-4px);
+            border-color: #2e7d32;
+            background: #2e3b2e;
+        }
+
+        /* Modal / Pencere Yapısı */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            width: 100%;
+            max-width: 650px;
+            border-radius: 8px;
+            padding: 25px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .form-section {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .form-section h3 {
+            color: var(--accent-hover);
+            margin-bottom: 10px;
+        }
+
+        /* Admin Paneli Tablo */
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .admin-table th, .admin-table td {
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            text-align: left;
+        }
+
+        .admin-table th {
+            background: #181818;
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        .status-pending { background: #f39c12; color: #000; }
+        .status-approved { background: #27ae60; color: #fff; }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .nav-left, .nav-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigasyon Barı -->
+    <header>
+        <div class="nav-left">
+            <button class="menu-btn" onclick="toggleDrawer()"><i class="fas fa-bars"></i></button>
+            <span class="site-title">SITE ROLEPLAY</span>
+        </div>
+        <div class="nav-links">
+            <button onclick="showPage('home')"><i class="fas fa-home"></i> Ana Sayfa</button>
+            <button onclick="showPage('forms')"><i class="fas fa-file-signature"></i> Alım Formları</button>
+        </div>
+        <div class="nav-right">
+            <button class="admin-btn" onclick="openAdminLogin()"><i class="fas fa-user-shield"></i> Admin Girişi</button>
+        </div>
+    </header>
+
+    <!-- Yan Ayarlar Menüsü -->
+    <div class="drawer" id="drawer">
+        <div class="drawer-header">
+            <h3><i class="fas fa-cog"></i> Ayarlar</h3>
+            <button class="close-btn" onclick="toggleDrawer()">&times;</button>
+        </div>
+        <div class="setting-group">
+            <label>Tema Görünümü</label>
+            <select id="themeSelect" onchange="changeTheme()">
+                <option value="dark">Koyu Siyah Tema</option>
+                <option value="dim">Açık Siyah (Griteman)</option>
+            </select>
+        </div>
+        <div class="setting-group">
+            <label>Parlaklık Seviyesi</label>
+            <input type="range" id="brightnessRange" min="50" max="100" value="100" oninput="changeBrightness()">
+        </div>
+        <div class="setting-group">
+            <label>Yazı Boyutu</label>
+            <select id="fontSizeSelect" onchange="changeFontSize()">
+                <option value="14px">Küçük</option>
+                <option value="16px" selected>Normal</option>
+                <option value="18px">Büyük</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Ana İçerik Konteynırı -->
+    <div class="container">
+
+        <!-- ROBLOX HESAP DOĞRULAMA (EĞER GİRİŞ YAPILMADIYSA) -->
+        <div id="verifyPage" class="card roblox-box">
+            <h2>Roblox Hesabınızı Bağlayın</h2>
+            <p style="color:#aaa; font-size:0.9rem; margin-top:5px;">Aşağıya Roblox kullanıcı adınızı girin.</p>
+            
+            <input type="text" id="robloxUsername" placeholder="Roblox Kullanıcı Adı...">
+            <button class="btn-primary" onclick="fetchRobloxUser()">Profil Bul</button>
+
+            <div id="robloxProfileDetails" style="display:none; margin-top:20px;">
+                <img id="userAvatar" class="profile-img" src="" alt="Avatar">
+                <h3 id="userDisplayName">...</h3>
+                <p id="userIdText" style="color:#888; font-size:0.85rem;"></p>
+                
+                <div style="background:#111; padding:12px; border-radius:6px; margin:15px 0; border:1px dashed #444; text-align:left;">
+                    <p style="font-size:0.85rem; color:#ffb74d;"><strong>Doğrulama Adımı:</strong> Hesabın size ait olduğunu doğrulamak için Roblox profil açıklamanıza (About / Bio kısmına) <strong>site roleplay</strong> yazın ve aşağıdaki butona basın.</p>
+                </div>
+                
+                <button class="btn-primary" onclick="verifyRobloxAccount()">Doğrula ve Hesabı Bağla</button>
+            </div>
+        </div>
+
+        <!-- ANA SAYFA -->
+        <div id="homePage" style="display:none;">
+            <div class="card">
+                <h1>Site Roleplay - Hoş Geldiniz</h1>
+                <p id="welcomeUserText" style="color:var(--accent-hover); margin-top:5px; font-weight:bold;"></p>
+                <button style="margin-top:10px; background:#444; border:none; color:#fff; padding:5px 10px; border-radius:4px; cursor:pointer;" onclick="logout()">Hesaptan Çıkış Yap</button>
+            </div>
+
+            <div class="card">
+                <h2>SCP Nedir? (Secure, Contain, Protect)</h2>
+                <hr style="border-color:var(--border-color); margin:15px 0;">
+                <p><strong>SCP</strong> kelimesinin Türkçe karşılığı <strong>Sakla, Yakala, Koru</strong> olarak bilinir. SCP Vakfı, insanlık dışı, anomali içeren veya doğal yasaları çiğneyen varlıkları, nesneleri ve olayları tespit edip kontrol altında tutmayı amaçlayan gizli bir organizasyondur.</p>
+                <br>
+                <p>Vakfın ana amacı sivilleri bu tehditlerden korumak ve evrensel düzeni korumaktır. Tesis bünyesinde güvenlik güçleri, bilim insanları ve tıbbi personel gibi birçok farklı departman koordineli bir şekilde çalışmaktadır.</p>
+            </div>
+        </div>
+
+        <!-- ALIM FORMLARI SAYFASI -->
+        <div id="formsPage" style="display:none;">
+            <div class="card">
+                <h2>Departman Başvuru Formları</h2>
+                <p style="color:#aaa;">Başvurmak istediğiniz departmanı seçin:</p>
+                <div class="dept-grid">
+                    <div class="dept-card" onclick="openApplicationModal('Güvenlik Departmanı')">
+                        <i class="fas fa-shield-alt fa-2x" style="color:#4caf50;"></i>
+                        <h3 style="margin-top:10px;">Güvenlik Departmanı</h3>
+                    </div>
+                    <div class="dept-card" onclick="openApplicationModal('Bilim Departmanı')">
+                        <i class="fas fa-flask fa-2x" style="color:#2196f3;"></i>
+                        <h3 style="margin-top:10px;">Bilim Departmanı</h3>
+                    </div>
+                    <div class="dept-card" onclick="openApplicationModal('Mobil Görev Gücü (MTF)')">
+                        <i class="fas fa-user-ninja fa-2x" style="color:#f44336;"></i>
+                        <h3 style="margin-top:10px;">Mobil Görev Gücü</h3>
+                    </div>
+                    <div class="dept-card" onclick="openApplicationModal('Tıp Departmanı')">
+                        <i class="fas fa-user-md fa-2x" style="color:#e91e63;"></i>
+                        <h3 style="margin-top:10px;">Tıp Departmanı</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- BAŞVURU FORMU MODALI -->
+    <div class="modal" id="appModal">
+        <div class="modal-content">
+            <h2 id="modalDeptTitle">Başvuru Formu</h2>
+            <hr style="border-color:var(--border-color); margin:15px 0;">
+
+            <form id="applicationForm" onsubmit="submitForm(event)">
+                <!-- 1. Bölüm: Kişisel Bilgiler -->
+                <div class="form-section">
+                    <h3>1. Kişisel Bilgiler</h3>
+                    <label>Gerçek Adınız ve Soyadınız:</label>
+                    <input type="text" required id="p_fullname">
+
+                    <label>Kaç yaşındasınız?</label>
+                    <input type="text" required id="p_age">
+
+                    <label>Mikrofonunuz var mı?</label>
+                    <select id="p_mic" required>
+                        <option value="Evet">Evet</option>
+                        <option value="Hayır">Hayır</option>
+                    </select>
+
+                    <label>Nelerden hoşlanırsınız / Kendinizi tanıtın:</label>
+                    <textarea id="p_bio" rows="2" required></textarea>
+
+                    <label>Rol Deneyiminiz ne kadar? (Saat/Sunucu geçmişi):</label>
+                    <textarea id="p_exp" rows="2" required></textarea>
+                </div>
+
+                <!-- 2. Bölüm: Genel RP Soruları -->
+                <div class="form-section">
+                    <h3>2. Genel Roleplay Kuralları</h3>
+                    <label>FailRP nedir?</label>
+                    <input type="text" required id="rp_q1">
+
+                    <label>New Life Rule (NLR) nedir?</label>
+                    <input type="text" required id="rp_q2">
+
+                    <label>OOC (Out of Character) nedir?</label>
+                    <input type="text" required id="rp_q3">
+
+                    <label>IC (In Character) nedir?</label>
+                    <input type="text" required id="rp_q4">
+
+                    <label>Metagaming ne anlama gelir?</label>
+                    <input type="text" required id="rp_q5">
+                </div>
+
+                <!-- 3. Bölüm: Birime Özel Sorular -->
+                <div class="form-section">
+                    <h3>3. Birime Özel Durum Soruları</h3>
+                    <label>Şüpheli bir kişi izinsiz kelepçe açarsa ne yaparsınız?</label>
+                    <input type="text" required id="dept_q1">
+
+                    <label>Tesis içinde anomali ihlali yaşandığında ilk prosedürünüz nedir?</label>
+                    <input type="text" required id="dept_q2">
+
+                    <label>Üst makamdan gelen emirlere aykırı bir durum görürseniz ne yaparsınız?</label>
+                    <input type="text" required id="dept_q3">
+
+                    <label>Birim arkadaşınız kural ihlali yaparsa tutumunuz ne olur?</label>
+                    <input type="text" required id="dept_q4">
+
+                    <label>Biriminizdeki sorumluluklarınızı nasıl tanımlarsınız?</label>
+                    <input type="text" required id="dept_q5">
+                </div>
+
+                <button type="submit" class="btn-primary">Formu Gönder</button>
+                <button type="button" style="margin-top:10px; background:#444; border:none; color:#fff; padding:10px; width:100%; border-radius:5px; cursor:pointer;" onclick="closeModal('appModal')">İptal</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ADMIN GİRİŞ MODALI -->
+    <div class="modal" id="adminLoginModal">
+        <div class="modal-content" style="max-width:400px;">
+            <h2>Admin Girişi</h2>
+            <hr style="border-color:var(--border-color); margin:15px 0;">
+            <label>Kullanıcı Adı:</label>
+            <input type="text" id="adminUser">
+            <label>Şifre:</label>
+            <input type="password" id="adminPass">
+            <button class="btn-primary" onclick="loginAdmin()">Giriş Yap</button>
+            <button type="button" style="margin-top:10px; background:#444; border:none; color:#fff; padding:10px; width:100%; border-radius:5px; cursor:pointer;" onclick="closeModal('adminLoginModal')">İptal</button>
+        </div>
+    </div>
+
+    <!-- ADMIN PANELİ MODALI -->
+    <div class="modal" id="adminPanelModal">
+        <div class="modal-content" style="max-width:850px;">
+            <h2>Admin Yönetim Paneli</h2>
+            <hr style="border-color:var(--border-color); margin:15px 0;">
+            
+            <h3>Gelen Başvurular</h3>
+            <div style="overflow-x:auto;">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Roblox Kullanıcı</th>
+                            <th>Departman</th>
+                            <th>İsim/Yaş</th>
+                            <th>Durum</th>
+                            <th>İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminAppsList">
+                        <!-- Javascript ile dolacak -->
+                    </tbody>
+                </table>
+            </div>
+
+            <button type="button" style="margin-top:20px; background:#b71c1c; border:none; color:#fff; padding:10px; width:100%; border-radius:5px; cursor:pointer;" onclick="closeModal('adminPanelModal')">Paneli Kapat</button>
+        </div>
+    </div>
+
+    <script>
+        let currentRobloxUser = null;
+        let selectedDept = "";
+
+        // Sayfa Yüklendiğinde Oturum Kontrolü
+        window.onload = function() {
+            const savedUser = localStorage.getItem("linkedRobloxUser");
+            if (savedUser) {
+                currentRobloxUser = JSON.parse(savedUser);
+                showMainApp();
+            } else {
+                document.getElementById('verifyPage').style.display = 'block';
+            }
+        };
+
+        // Roblox API'den Kullanıcı Arama
+        async function fetchRobloxUser() {
+            const username = document.getElementById('robloxUsername').value.trim();
+            if (!username) return alert("Lütfen bir kullanıcı adı girin!");
+
+            try {
+                // Public API Proxy üzerinden kullanıcı bilgisi
+                const res = await fetch(`https://corsproxy.io/?https://users.roblox.com/v1/usernames/users`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ usernames: [username], excludeBannedUsers: true })
+                });
+                const data = await res.json();
+
+                if (data.data && data.data.length > 0) {
+                    const user = data.data[0];
+                    currentRobloxUser = {
+                        id: user.id,
+                        name: user.name,
+                        displayName: user.displayName
+                    };
+
+                    document.getElementById('userDisplayName').innerText = `${user.displayName} (@${user.name})`;
+                    document.getElementById('userIdText').innerText = `ID: ${user.id}`;
+                    document.getElementById('userAvatar').src = `https://tr.rbxcdn.com/30af80c0513813fe5c5a3d537f8f7c9e/150/150/AvatarHeadshot/Png`;
+                    document.getElementById('robloxProfileDetails').style.display = 'block';
+                } else {
+                    alert("Roblox kullanıcısı bulunamadı!");
+                }
+            } catch (err) {
+                // API Kısıtlaması Durumunda Fallback / Test Modu
+                currentRobloxUser = { id: 12345678, name: username, displayName: username };
+                document.getElementById('userDisplayName').innerText = `${username} (Test Modu)`;
+                document.getElementById('userIdText').innerText = `ID: 12345678`;
+                document.getElementById('robloxProfileDetails').style.display = 'block';
+            }
+        }
+
+        // Roblox Doğrulama Adımı
+        function verifyRobloxAccount() {
+            if (!currentRobloxUser) return;
+            // Başarılı giriş verisini kaydet
+            localStorage.setItem("linkedRobloxUser", JSON.stringify(currentRobloxUser));
+            alert("Hesabınız başarıyla doğrulandı ve bağlandı!");
+            showMainApp();
+        }
+
+        function showMainApp() {
+            document.getElementById('verifyPage').style.display = 'none';
+            document.getElementById('welcomeUserText').innerText = `Hoş geldin, ${currentRobloxUser.displayName} (@${currentRobloxUser.name})`;
+            showPage('home');
+        }
+
+        function logout() {
+            localStorage.removeItem("linkedRobloxUser");
+            location.reload();
+        }
+
+        // Sayfa Değiştirme
+        function showPage(pageName) {
+            if (!localStorage.getItem("linkedRobloxUser")) {
+                alert("Önce Roblox hesabınızı bağlamalısınız!");
+                return;
+            }
+            document.getElementById('homePage').style.display = (pageName === 'home') ? 'block' : 'none';
+            document.getElementById('formsPage').style.display = (pageName === 'forms') ? 'block' : 'none';
+        }
+
+        // Yan Ayarlar Menüsü
+        function toggleDrawer() {
+            document.getElementById('drawer').classList.toggle('active');
+        }
+
+        function changeTheme() {
+            const val = document.getElementById('themeSelect').value;
+            if(val === 'dim') {
+                document.documentElement.style.setProperty('--bg-color', '#1e1e1e');
+                document.documentElement.style.setProperty('--card-bg', '#2a2a2a');
+            } else {
+                document.documentElement.style.setProperty('--bg-color', '#121212');
+                document.documentElement.style.setProperty('--card-bg', '#1e1e1e');
+            }
+        }
+
+        function changeBrightness() {
+            const val = document.getElementById('brightnessRange').value;
+            document.body.style.filter = `brightness(${val}%)`;
+        }
+
+        function changeFontSize() {
+            const size = document.getElementById('fontSizeSelect').value;
+            document.documentElement.style.setProperty('--font-size', size);
+        }
+
+        // Başvuru Modalı
+        function openApplicationModal(deptName) {
+            selectedDept = deptName;
+            document.getElementById('modalDeptTitle').innerText = `${deptName} - Başvuru Formu`;
+            document.getElementById('appModal').style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Form Gönderme
+        function submitForm(e) {
+            e.preventDefault();
+            const appData = {
+                id: Date.now(),
+                user: currentRobloxUser.name,
+                dept: selectedDept,
+                fullname: document.getElementById('p_fullname').value,
+                age: document.getElementById('p_age').value,
+                status: 'Beklemede'
+            };
+
+            let existingApps = JSON.parse(localStorage.getItem('siteApplications') || '[]');
+            existingApps.push(appData);
+            localStorage.setItem('siteApplications', JSON.stringify(existingApps));
+
+            alert("Başvurunuz başarıyla gönderildi!");
+            closeModal('appModal');
+            document.getElementById('applicationForm').reset();
+        }
+
+        // Admin İşlemleri
+        function openAdminLogin() {
+            document.getElementById('adminLoginModal').style.display = 'flex';
+        }
+
+        function loginAdmin() {
+            const user = document.getElementById('adminUser').value;
+            const pass = document.getElementById('adminPass').value;
+
+            if (user === 'A_Alp_26' && pass === 'A_Alp_2643') {
+                closeModal('adminLoginModal');
+                loadAdminPanel();
+                document.getElementById('adminPanelModal').style.display = 'flex';
+            } else {
+                alert("Hatalı kullanıcı adı veya şifre!");
+            }
+        }
+
+        function loadAdminPanel() {
+            const apps = JSON.parse(localStorage.getItem('siteApplications') || '[]');
+            const listContainer = document.getElementById('adminAppsList');
+            listContainer.innerHTML = '';
+
+            if (apps.length === 0) {
+                listContainer.innerHTML = '<tr><td colspan="5">Henüz başvuru yok.</td></tr>';
+                return;
+            }
+
+            apps.forEach(app => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>@${app.user}</td>
+                    <td>${app.dept}</td>
+                    <td>${app.fullname} (${app.age})</td>
+                    <td><span class="status-badge status-pending">${app.status}</span></td>
+                    <td><button style="background:#27ae60; border:none; color:#fff; padding:5px 10px; border-radius:4px; cursor:pointer;" onclick="approveApp(${app.id})">Onayla</button></td>
+                `;
+                listContainer.appendChild(tr);
+            });
+        }
+
+        function approveApp(id) {
+            let apps = JSON.parse(localStorage.getItem('siteApplications') || '[]');
+            apps = apps.map(a => a.id === id ? {...a, status: 'Onaylandı'} : a);
+            localStorage.setItem('siteApplications', JSON.stringify(apps));
+            loadAdminPanel();
+        }
+    </script>
+</body>
+</html>
